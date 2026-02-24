@@ -1,0 +1,12 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: hello-task
+spec:
+  steps:
+    - name: say-hello
+      image: alpine
+      script: |
+        echo "Hello, Tekton!"
+        echo "Current date and time: $(date)"
+        echo "Running on node: $(hostname)"
